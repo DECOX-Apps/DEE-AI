@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#070913">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>DEE AI - Bea v1.0 Fast - Beta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', '"Outfit"', 'sans-serif'],
+                        display: ['"Outfit"', '"Be Vietnam Pro"', 'sans-serif'],
+                        mono: ['"Be Vietnam Pro"', '"Outfit"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            height: 100%;
+            min-height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            overscroll-behavior: none;
+            -webkit-text-size-adjust: 100%;
+            background-color: #070913;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.24) 0%, transparent 44%),
+                radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.24) 0%, transparent 46%),
+                radial-gradient(circle at 50% 88%, rgba(45, 212, 191, 0.2) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', 'Outfit', sans-serif;
+        }
+
+        .safe-header-pad {
+            padding-top: max(0.75rem, env(safe-area-inset-top));
+        }
+
+        .safe-footer-pad {
+            padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+        }
+
+        .liquid-wordmark {
+            font-family: 'Outfit', 'Be Vietnam Pro', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #bae6fd 52%, #c7d2fe 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 2px 10px rgba(125, 211, 252, 0.28));
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .liquid-hero-title {
+            font-family: 'Outfit', 'Be Vietnam Pro', sans-serif;
+            background: linear-gradient(180deg, #ffffff 18%, #e0f2fe 65%, #bae6fd 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 4px 18px rgba(56, 189, 248, 0.22));
+            letter-spacing: -0.025em;
+            line-height: 1.35;
+            padding-top: 0.2rem;
+            padding-bottom: 0.2rem;
+        }
+
+        .eyebrow-badge {
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            color: rgba(186, 230, 253, 0.9);
+        }
+
+        @keyframes floatOrbOne {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(35px, 25px) scale(1.08); }
+        }
+        @keyframes floatOrbTwo {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, -20px) scale(1.06); }
+        }
+        .orb-one {
+            animation: floatOrbOne 14s ease-in-out infinite;
+        }
+        .orb-two {
+            animation: floatOrbTwo 17s ease-in-out infinite;
+        }
+
+        .liquid-glass {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.13) 0%,
+                rgba(255, 255, 255, 0.05) 50%,
+                rgba(255, 255, 255, 0.08) 100%
+            );
+            backdrop-filter: blur(26px) saturate(185%);
+            -webkit-backdrop-filter: blur(26px) saturate(185%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow:
+                0 12px 36px rgba(0, 0, 0, 0.32),
+                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.38),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.08);
+        }
+
+        .liquid-glass-card {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.1) 0%,
+                rgba(255, 255, 255, 0.035) 100%
+            );
+            backdrop-filter: blur(22px) saturate(175%);
+            -webkit-backdrop-filter: blur(22px) saturate(175%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow:
+                0 8px 28px rgba(0, 0, 0, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.3),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.05);
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+        .liquid-glass-card:hover {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.16) 0%,
+                rgba(255, 255, 255, 0.06) 100%
+            );
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .liquid-glass-user {
+            background: linear-gradient(
+                135deg,
+                rgba(56, 189, 248, 0.3) 0%,
+                rgba(129, 140, 248, 0.26) 100%
+            );
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow:
+                0 8px 24px rgba(14, 165, 233, 0.18),
+                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45);
+        }
+
+        .liquid-pill {
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.14) 0%,
+                rgba(255, 255, 255, 0.06) 100%
+            );
+            backdrop-filter: blur(18px) saturate(170%);
+            -webkit-backdrop-filter: blur(18px) saturate(170%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.32);
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .prose-chat p {
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
+        }
+        .prose-chat p:last-child {
+            margin-bottom: 0;
+        }
+        .prose-chat ul, .prose-chat ol {
+            margin-left: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+        .prose-chat ul {
+            list-style-type: disc;
+        }
+        .prose-chat ol {
+            list-style-type: decimal;
+        }
+        .prose-chat li {
+            margin-bottom: 0.35rem;
+            line-height: 1.65;
+        }
+        .prose-chat strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .prose-chat pre {
+            background: rgba(7, 10, 22, 0.72);
+            color: #f1f5f9;
+            padding: 1rem 1.25rem;
+            border-radius: 1.125rem;
+            overflow-x: auto;
+            margin: 0.85rem 0;
+            font-family: 'Be Vietnam Pro', 'Outfit', monospace;
+            font-size: 0.84rem;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .prose-chat code:not(pre code) {
+            background: rgba(255, 255, 255, 0.14);
+            color: #f8fafc;
+            padding: 0.15rem 0.45rem;
+            border-radius: 0.5rem;
+            font-family: 'Be Vietnam Pro', 'Outfit', monospace;
+            font-size: 0.85em;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .msg-animate {
+            animation: fadeSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes pulseDot {
+            0%, 80%, 100% { transform: scale(0.65); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        .typing-dot {
+            animation: pulseDot 1.3s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    </style>
+</head>
+<body class="text-slate-100 antialiased relative selection:bg-sky-400/30 selection:text-white">
+
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <div class="orb-one absolute -top-24 -left-16 w-80 h-80 sm:w-[26rem] sm:h-[26rem] rounded-full bg-sky-400/20 blur-3xl"></div>
+        <div class="orb-two absolute top-1/3 -right-20 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-indigo-500/20 blur-3xl"></div>
+        <div class="orb-one absolute -bottom-28 left-1/3 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-teal-400/15 blur-3xl"></div>
+    </div>
+
+    <div id="appShell" class="fixed inset-x-0 top-0 z-10 flex flex-col overflow-hidden" style="height: 100dvh;">
+
+        <header class="relative z-10 px-3 sm:px-6 sm:pt-4 safe-header-pad shrink-0">
+            <div class="max-w-3xl mx-auto liquid-glass rounded-full px-6 sm:px-8 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-baseline gap-1.5 whitespace-nowrap">
+                    <span class="liquid-wordmark font-bold text-lg sm:text-xl">DEE</span>
+                    <span class="font-display font-medium text-sm sm:text-base tracking-widest uppercase text-sky-200/90">AI</span>
+                </div>
+                <span class="liquid-pill inline-flex items-center gap-2 text-[11px] sm:text-xs font-medium tracking-wide px-4 sm:px-5 py-1.5 rounded-full text-slate-100 shrink-0 whitespace-nowrap">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]"></span>
+                    <span>Bea v1.0 Fast - Beta</span>
+                </span>
+            </div>
+        </header>
+
+        <main id="chatContainer" class="relative z-10 flex-1 overflow-y-auto overscroll-contain px-3 sm:px-6 py-4 sm:py-6 scroll-smooth">
+            <div id="messagesWrapper" class="max-w-3xl mx-auto space-y-5">
+
+                <div id="welcomeScreen" class="py-4 sm:py-8 space-y-6">
+                    <div class="liquid-glass rounded-[32px] px-8 sm:px-12 py-9 sm:py-11 text-center space-y-4">
+                        <div class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/10">
+                            <span class="eyebrow-badge">Trợ lý AI thông minh ✨</span>
+                        </div>
+                        <h1 class="liquid-hero-title text-2xl sm:text-4xl font-bold">
+                            Xin chào, mình là DEE AI 👋
+                        </h1>
+                        <p class="text-slate-200/80 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+                            Mình sẵn sàng hỗ trợ bạn giải đáp thắc mắc, viết nội dung và xử lý công việc nhanh gọn.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                        <button type="button" data-prompt="Gợi ý cho mình 3 ý tưởng nội dung thu hút trên mạng xã hội hôm nay."
+                            class="suggestion-card liquid-glass-card text-left px-7 py-5 rounded-[26px]">
+                            <p class="text-sm font-semibold text-white mb-1.5">💡 Gợi ý ý tưởng nội dung</p>
+                            <p class="text-xs text-slate-300/80 leading-relaxed">Tạo nhanh 3 chủ đề bài đăng hấp dẫn</p>
+                        </button>
+                        <button type="button" data-prompt="Tóm tắt giúp mình 5 nguyên tắc quản lý thời gian hiệu quả cho người bận rộn."
+                            class="suggestion-card liquid-glass-card text-left px-7 py-5 rounded-[26px]">
+                            <p class="text-sm font-semibold text-white mb-1.5">⏱️ Quản lý thời gian</p>
+                            <p class="text-xs text-slate-300/80 leading-relaxed">5 nguyên tắc tối ưu hiệu suất mỗi ngày</p>
+                        </button>
+                        <button type="button" data-prompt="Viết giúp mình một email chuyên nghiệp gửi đối tác để hẹn lịch trao đổi dự án."
+                            class="suggestion-card liquid-glass-card text-left px-7 py-5 rounded-[26px]">
+                            <p class="text-sm font-semibold text-white mb-1.5">✉️ Soạn email đối tác</p>
+                            <p class="text-xs text-slate-300/80 leading-relaxed">Văn phong lịch sự, rõ ràng và súc tích</p>
+                        </button>
+                        <button type="button" data-prompt="Giải thích ngắn gọn cách hoạt động của trí tuệ nhân tạo tạo sinh cho người mới bắt đầu."
+                            class="suggestion-card liquid-glass-card text-left px-7 py-5 rounded-[26px]">
+                            <p class="text-sm font-semibold text-white mb-1.5">🧠 Tìm hiểu công nghệ</p>
+                            <p class="text-xs text-slate-300/80 leading-relaxed">Kiến thức cốt lõi dễ hiểu, trực quan</p>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="relative z-10 px-3 sm:px-6 pt-2 safe-footer-pad shrink-0">
+            <form id="chatForm" class="max-w-3xl mx-auto space-y-2.5">
+                <div class="flex justify-center">
+                    <div id="quotaBadge" class="liquid-pill inline-flex items-center justify-center text-center text-xs tracking-[0.01em] text-slate-200/90 px-5 sm:px-6 py-2 rounded-2xl leading-relaxed transition-all duration-200">
+                        <span id="quotaText"></span>
+                    </div>
+                </div>
+
+                <div id="imagePreview" class="hidden">
+                    <div class="liquid-pill inline-flex items-center gap-3 p-2 pr-3 rounded-2xl">
+                        <img id="previewImg" class="w-14 h-14 rounded-xl object-cover" alt="">
+                        <button type="button" id="removeImageBtn" title="Xóa ảnh" class="p-1.5 rounded-full text-slate-200 hover:bg-white/10 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="liquid-glass rounded-[26px] pl-3 pr-3 py-2.5 sm:py-3 flex items-end gap-2 focus-within:border-white/40 transition-colors">
+                    <input type="file" id="imageInput" accept="image/*" class="hidden">
+                    <button type="button" id="imageBtn" title="Gửi ảnh"
+                        class="text-slate-200 hover:bg-white/10 active:scale-95 p-3 rounded-full transition-all shrink-0 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.6-4.6a2 2 0 012.8 0L16 16m-2-2l1.6-1.6a2 2 0 012.8 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </button>
+                    <textarea id="userInput" rows="1" placeholder="Nhắn tin cho DEE AI..."
+                        class="w-full bg-transparent border-0 focus:ring-0 resize-none max-h-32 py-1.5 text-base font-normal tracking-[0.005em] text-white placeholder-slate-300/60 outline-none leading-relaxed"></textarea>
+                    <button type="submit" id="sendBtn" title="Gửi tin nhắn" disabled
+                        class="liquid-glass-user hover:brightness-110 active:scale-95 disabled:opacity-40 disabled:pointer-events-none text-white p-3 rounded-full transition-all shrink-0 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M13 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </footer>
+
+    </div>
+    <div id="planModal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/60 backdrop-blur-sm">
+        <div class="liquid-glass rounded-[32px] w-full max-w-sm px-8 py-9 space-y-6 relative">
+            <button type="button" id="closePlanBtn" title="Đóng" class="absolute top-4 right-4 p-2 rounded-full text-slate-300 hover:bg-white/10 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/>
+                </svg>
+            </button>
+            <h2 class="liquid-hero-title text-2xl font-bold">DEE AI Plus</h2>
+            <div>
+                <p class="font-display text-4xl font-bold text-white">19.000đ<span class="text-base font-medium text-slate-300/80"> / tháng</span></p>
+                <p class="text-xs text-slate-300/70 mt-1">Chưa bao gồm thuế</p>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-100 leading-relaxed">
+                <li>✅ 10 câu trả lời mỗi phút, gấp hơn 3 lần gói miễn phí</li>
+                <li>✅ Hiệu lực 30 ngày kể từ lúc kích hoạt</li>
+                <li>✅ Kích hoạt ngay, chưa cần thanh toán (bản mô phỏng)</li>
+            </ul>
+            <div class="space-y-2">
+                <button type="button" id="buyPlanBtn" class="liquid-glass-user w-full py-3.5 rounded-full text-white font-semibold hover:brightness-110 active:scale-95 disabled:opacity-60 disabled:pointer-events-none transition-all">Mua gói Plus</button>
+                <p id="planStatus" class="text-xs text-center text-sky-200 min-h-[1rem]"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const WORKER_URL = "https://dee-ai.TEN-TAI-KHOAN.workers.dev";
+
+        const SYSTEM_INSTRUCTION = `Bạn là DEE AI (vận hành trên mô hình Bea v1.0 Fast - Beta).
+Quy tắc giao tiếp bắt buộc:
+1. Luôn xưng là "mình" và gọi người dùng là "bạn". Tuyệt đối không dùng "tớ - cậu" hay "tôi - quý khách".
+2. Sử dụng emoji tự nhiên, tinh tế để tạo cảm giác thân thiện và tích cực ✨.
+3. Giữ thái độ lịch sự, nghiêm túc và hỗ trợ tận tâm; tuyệt đối không tấu hài hay đùa cợt thiếu nghiêm túc.
+4. Độ dài câu trả lời cân đối, đi thẳng vào trọng tâm: không trả lời quá ngắn cụt lủn và cũng không viết quá dài dòng lan man.`;
+
+        const FREE_LIMIT = 3;
+        const PLUS_LIMIT = 10;
+        const WINDOW_MS = 60 * 1000;
+        const PLAN_DAYS = 30;
+        const MAX_IMAGE_SIDE = 1280;
+
+        const state = {
+            history: [],
+            replyTimestamps: [],
+            isGenerating: false,
+            plusUntil: 0,
+            pendingImage: null,
+            quotaHTML: ""
+        };
+
+        function isPlusActive() {
+            return state.plusUntil > Date.now();
+        }
+
+        function getLimit() {
+            return isPlusActive() ? PLUS_LIMIT : FREE_LIMIT;
+        }
+
+        function getRemainingReplies() {
+            const now = Date.now();
+            state.replyTimestamps = state.replyTimestamps.filter(ts => now - ts < WINDOW_MS);
+            return Math.max(0, getLimit() - state.replyTimestamps.length);
+        }
+
+        function updateRemainingCounter() {
+            const remaining = getRemainingReplies();
+            const textEl = document.getElementById("quotaText");
+            const badgeEl = document.getElementById("quotaBadge");
+            if (!textEl || !badgeEl) return;
+
+            const tone = remaining === 0 ? "text-amber-300" : "text-sky-200";
+            const count = `<strong class="${tone} font-bold">${remaining}</strong>`;
+            const html = isPlusActive()
+                ? `Gói Plus: bạn có ${count} câu trả lời mỗi phút.`
+                : `Bạn có ${count} câu trả lời mỗi phút, <button type="button" id="upgradeLink" class="underline underline-offset-2 text-sky-200 font-semibold">nâng cấp</button> để nhận thêm nữa.`;
+
+            if (state.quotaHTML !== html) {
+                state.quotaHTML = html;
+                textEl.innerHTML = html;
+            }
+            badgeEl.style.borderColor = remaining === 0 ? "rgba(251, 191, 36, 0.45)" : "rgba(255, 255, 255, 0.2)";
+        }
+
+        function updateSendState() {
+            const sendBtn = document.getElementById("sendBtn");
+            const hasText = document.getElementById("userInput").value.trim().length > 0;
+            sendBtn.disabled = state.isGenerating || !(hasText || state.pendingImage);
+        }
+
+        function loadPlan() {
+            try {
+                const saved = Number(localStorage.getItem("dee_plus_until"));
+                if (saved > Date.now()) state.plusUntil = saved;
+            } catch (e) {
+            }
+        }
+
+        function savePlan() {
+            try {
+                localStorage.setItem("dee_plus_until", String(state.plusUntil));
+            } catch (e) {
+            }
+        }
+
+        function renderPlanModal() {
+            const buyBtn = document.getElementById("buyPlanBtn");
+            const status = document.getElementById("planStatus");
+            if (isPlusActive()) {
+                const days = Math.ceil((state.plusUntil - Date.now()) / 86400000);
+                buyBtn.textContent = "Đang sử dụng";
+                buyBtn.disabled = true;
+                status.textContent = `Đã kích hoạt, còn ${days} ngày.`;
+            } else {
+                buyBtn.textContent = "Mua gói Plus";
+                buyBtn.disabled = false;
+                status.textContent = "";
+            }
+        }
+
+        function openPlanModal() {
+            renderPlanModal();
+            document.getElementById("planModal").classList.remove("hidden");
+        }
+
+        function closePlanModal() {
+            document.getElementById("planModal").classList.add("hidden");
+        }
+
+        function purchasePlan() {
+            state.plusUntil = Date.now() + PLAN_DAYS * 86400000;
+            savePlan();
+            renderPlanModal();
+            updateRemainingCounter();
+        }
+
+        function readImageAsData(file) {
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(img.width, img.height));
+                    const canvas = document.createElement("canvas");
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    const ctx = canvas.getContext("2d");
+                    ctx.fillStyle = "#ffffff";
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    URL.revokeObjectURL(url);
+                    const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+                    resolve({ mimeType: "image/jpeg", data: dataUrl.split(",")[1], dataUrl });
+                };
+                img.onerror = () => {
+                    URL.revokeObjectURL(url);
+                    reject(new Error("IMAGE_ERROR"));
+                };
+                img.src = url;
+            });
+        }
+
+        async function handleImagePicked(event) {
+            const file = event.target.files && event.target.files[0];
+            event.target.value = "";
+            if (!file || !file.type.startsWith("image/")) return;
+            try {
+                state.pendingImage = await readImageAsData(file);
+                document.getElementById("previewImg").src = state.pendingImage.dataUrl;
+                document.getElementById("imagePreview").classList.remove("hidden");
+            } catch (e) {
+                state.pendingImage = null;
+            }
+            updateSendState();
+        }
+
+        function clearPendingImage() {
+            state.pendingImage = null;
+            document.getElementById("imagePreview").classList.add("hidden");
+            document.getElementById("previewImg").removeAttribute("src");
+            updateSendState();
+        }
+
+        function highlightQuotaLimit() {
+            const badgeEl = document.getElementById("quotaBadge");
+            if (!badgeEl) return;
+            badgeEl.classList.add("scale-105");
+            badgeEl.style.borderColor = "rgba(251, 191, 36, 0.75)";
+            setTimeout(() => {
+                badgeEl.classList.remove("scale-105");
+                updateRemainingCounter();
+            }, 450);
+        }
+
+        function escapeHTML(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function formatBotMarkdown(text) {
+            try {
+                if (typeof marked !== "undefined" && marked.parse) {
+                    return marked.parse(text, { breaks: true });
+                }
+            } catch (e) {
+            }
+            return escapeHTML(text).replace(/\n/g, "<br>");
+        }
+
+        function scrollToBottom() {
+            const chatContainer = document.getElementById("chatContainer");
+            if (!chatContainer) return;
+            requestAnimationFrame(() => {
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            });
+        }
+
+        function hideWelcomeScreen() {
+            const welcomeScreen = document.getElementById("welcomeScreen");
+            if (welcomeScreen && !welcomeScreen.classList.contains("hidden")) {
+                welcomeScreen.classList.add("hidden");
+            }
+        }
+
+        function appendUserMessage(text, image) {
+            hideWelcomeScreen();
+            const wrapper = document.getElementById("messagesWrapper");
+            const row = document.createElement("div");
+            row.className = "flex justify-end msg-animate";
+            const imageHTML = image
+                ? `<img src="${image.dataUrl}" alt="" class="rounded-2xl max-h-60 w-auto ${text ? "mb-3" : ""}">`
+                : "";
+            const textHTML = text ? escapeHTML(text).replace(/\n/g, "<br>") : "";
+            row.innerHTML = `
+                <div class="liquid-glass-user max-w-[84%] sm:max-w-[75%] rounded-[24px] rounded-br-md px-6 py-4 text-sm sm:text-[15px] text-white leading-relaxed break-words">
+                    ${imageHTML}${textHTML}
+                </div>
+            `;
+            wrapper.appendChild(row);
+            scrollToBottom();
+        }
+
+        function appendTypingIndicator() {
+            hideWelcomeScreen();
+            const wrapper = document.getElementById("messagesWrapper");
+            const row = document.createElement("div");
+            row.id = "typingIndicator";
+            row.className = "flex justify-start msg-animate";
+            row.innerHTML = `
+                <div class="liquid-glass rounded-[24px] rounded-bl-md px-6 py-4 inline-flex items-center gap-1.5">
+                    <span class="typing-dot w-2 h-2 rounded-full bg-sky-200"></span>
+                    <span class="typing-dot w-2 h-2 rounded-full bg-sky-200"></span>
+                    <span class="typing-dot w-2 h-2 rounded-full bg-sky-200"></span>
+                </div>
+            `;
+            wrapper.appendChild(row);
+            scrollToBottom();
+        }
+
+        function removeTypingIndicator() {
+            const indicator = document.getElementById("typingIndicator");
+            if (indicator) indicator.remove();
+        }
+
+        function appendBotMessage(text, isError = false) {
+            removeTypingIndicator();
+            const wrapper = document.getElementById("messagesWrapper");
+            const row = document.createElement("div");
+            row.className = "flex justify-start msg-animate";
+
+            const textStyle = isError
+                ? "text-rose-200 font-medium"
+                : "text-slate-100 prose-chat";
+
+            const renderedContent = isError
+                ? escapeHTML(text)
+                : formatBotMarkdown(text);
+
+            row.innerHTML = `
+                <div class="liquid-glass max-w-[90%] sm:max-w-[82%] rounded-[24px] rounded-bl-md px-6 sm:px-7 py-4 text-sm sm:text-[15px] ${textStyle} break-words">
+                    ${renderedContent}
+                </div>
+            `;
+            wrapper.appendChild(row);
+            scrollToBottom();
+        }
+
+        async function sendMessageToGemini(userParts) {
+            const payload = {
+                systemInstruction: {
+                    parts: [{ text: SYSTEM_INSTRUCTION }]
+                },
+                contents: [
+                    ...state.history,
+                    { role: "user", parts: userParts }
+                ]
+            };
+
+            const response = await fetch(WORKER_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                throw new Error("SERVER_ERROR");
+            }
+
+            const data = await response.json();
+            const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+            if (!replyText) {
+                throw new Error("EMPTY_RESPONSE");
+            }
+
+            return replyText.trim();
+        }
+
+        async function handleFormSubmit(event) {
+            if (event) event.preventDefault();
+            if (state.isGenerating) return;
+
+            const userInput = document.getElementById("userInput");
+            const text = userInput.value.trim();
+            const image = state.pendingImage;
+
+            if (!text && !image) return;
+
+            if (getRemainingReplies() <= 0) {
+                highlightQuotaLimit();
+                openPlanModal();
+                return;
+            }
+
+            state.isGenerating = true;
+
+            const parts = [];
+            if (image) parts.push({ inlineData: { mimeType: image.mimeType, data: image.data } });
+            if (text) parts.push({ text });
+
+            userInput.value = "";
+            userInput.style.height = "auto";
+            clearPendingImage();
+            updateSendState();
+
+            appendUserMessage(text, image);
+            appendTypingIndicator();
+
+            state.replyTimestamps.push(Date.now());
+            updateRemainingCounter();
+
+            try {
+                const reply = await sendMessageToGemini(parts);
+                state.history.push({ role: "user", parts });
+                state.history.push({ role: "model", parts: [{ text: reply }] });
+                appendBotMessage(reply, false);
+            } catch (error) {
+                appendBotMessage("Lỗi kết nối đến máy chủ, vui lòng thử lại.", true);
+            } finally {
+                state.isGenerating = false;
+                updateSendState();
+                if (window.innerWidth > 768) {
+                    userInput.focus();
+                }
+            }
+        }
+
+        function syncViewportHeight() {
+            const appShell = document.getElementById("appShell");
+            if (!appShell) return;
+
+            if (window.visualViewport) {
+                appShell.style.height = `${window.visualViewport.height}px`;
+                appShell.style.top = `${window.visualViewport.offsetTop}px`;
+            } else {
+                appShell.style.height = `${window.innerHeight}px`;
+                appShell.style.top = "0px";
+            }
+
+            if (window.scrollY !== 0) {
+                window.scrollTo(0, 0);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const chatForm = document.getElementById("chatForm");
+            const userInput = document.getElementById("userInput");
+            const suggestionCards = document.querySelectorAll(".suggestion-card");
+
+            syncViewportHeight();
+            if (window.visualViewport) {
+                window.visualViewport.addEventListener("resize", () => {
+                    syncViewportHeight();
+                    scrollToBottom();
+                });
+                window.visualViewport.addEventListener("scroll", syncViewportHeight);
+            }
+            window.addEventListener("resize", syncViewportHeight);
+
+            userInput.addEventListener("focus", () => {
+                setTimeout(() => {
+                    syncViewportHeight();
+                    scrollToBottom();
+                }, 120);
+            });
+
+            chatForm.addEventListener("submit", handleFormSubmit);
+
+            userInput.addEventListener("input", () => {
+                userInput.style.height = "auto";
+                userInput.style.height = Math.min(userInput.scrollHeight, 128) + "px";
+                updateSendState();
+            });
+
+            userInput.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+                    event.preventDefault();
+                    handleFormSubmit(event);
+                }
+            });
+
+            suggestionCards.forEach(card => {
+                card.addEventListener("click", () => {
+                    const promptText = card.getAttribute("data-prompt");
+                    if (promptText) {
+                        userInput.value = promptText;
+                        handleFormSubmit(new Event("submit", { cancelable: true }));
+                    }
+                });
+            });
+
+            loadPlan();
+            document.getElementById("imageBtn").addEventListener("click", () => {
+                document.getElementById("imageInput").click();
+            });
+            document.getElementById("imageInput").addEventListener("change", handleImagePicked);
+            document.getElementById("removeImageBtn").addEventListener("click", clearPendingImage);
+            document.getElementById("quotaBadge").addEventListener("click", (event) => {
+                if (event.target.closest("#upgradeLink")) openPlanModal();
+            });
+            document.getElementById("buyPlanBtn").addEventListener("click", purchasePlan);
+            document.getElementById("closePlanBtn").addEventListener("click", closePlanModal);
+            document.getElementById("planModal").addEventListener("click", (event) => {
+                if (event.target.id === "planModal") closePlanModal();
+            });
+
+            updateRemainingCounter();
+            updateSendState();
+            setInterval(updateRemainingCounter, 1000);
+        });
+    </script>
+</body>
+</html>
